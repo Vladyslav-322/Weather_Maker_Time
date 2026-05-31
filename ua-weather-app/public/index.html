@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="theme-dark">
+    <div id="weather-background"></div>
+
+    <div class="container">
+        <header>
+            <div class="search-box">
+                <input type="text" id="city-input" placeholder="Поиск города..." autocomplete="off">
+                <div id="suggestions" class="suggestions"></div>
+            </div>
+        </header>
+
+        <main id="weather-data" class="hidden">
+            <section class="main-info">
+                <h1 id="city-name">---</h1>
+                <div class="temp-container">
+                    <span id="temp">0</span>°C
+                </div>
+                <p id="condition">---</p>
+            </section>
+
+            <div class="hourly-wrapper">
+                <div id="hourly-today" class="hourly-scroll-x">
+                    </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="card">
+                    <i data-lucide="thermometer"></i>
+                    <p>Ощущается</p>
+                    <span id="feels-like">0°C</span>
+                </div>
+                <div class="card">
+                    <i data-lucide="droplets"></i>
+                    <p>Влажность</p>
+                    <span id="humidity">0%</span>
+                </div>
+                <div class="card">
+                    <i data-lucide="wind"></i>
+                    <p>Ветер</p>
+                    <span id="wind">0 км/ч</span>
+                </div>
+                <div class="card">
+                    <i data-lucide="cloud"></i>
+                    <p>Облачность</p>
+                    <span id="cloud">0%</span>
+                </div>
+            </div>
+
+            <div class="sun-info card" style="margin-top: 15px; flex-direction: row; display: flex; justify-content: space-around;">
+                <div>
+                    <i data-lucide="sunrise" style="color: #fbbf24;"></i>
+                    <p style="font-size: 12px;">Рассвет</p>
+                    <span id="sunrise-time">--:--</span>
+                </div>
+                <div>
+                    <i data-lucide="sunset" style="color: #f87171;"></i>
+                    <p style="font-size: 12px;">Закат</p>
+                    <span id="sunset-time">--:--</span>
+                </div>
+            </div>
+
+            <section class="forecast">
+                <h3>Прогноз на 3 дня</h3>
+                <div id="forecast-list" class="forecast-grid"></div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

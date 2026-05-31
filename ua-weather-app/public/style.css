@@ -1,0 +1,149 @@
+:root {
+    --glass: rgba(255, 255, 255, 0.1);
+    --border: rgba(255, 255, 255, 0.2);
+    --text: #ffffff;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #0f172a;
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px 0;
+    overflow-x: hidden;
+    transition: background 1s ease;
+}
+
+/* --- Динамические фоны --- */
+body.sunny { background: linear-gradient(to bottom, #4facfe 0%, #00f2fe 100%); }
+body.cloudy { background: linear-gradient(to bottom, #3e5151 0%, #decba4 100%); }
+body.rainy { background: linear-gradient(to bottom, #203a43 0%, #2c5364 100%); }
+body.snowy { background: linear-gradient(to bottom, #83a4d4 0%, #b6fbff 100%); }
+body.night { background: linear-gradient(to bottom, #0f2027 0%, #203a43 100%); }
+
+#weather-background {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1; pointer-events: none;
+}
+
+/* --- Основной контейнер --- */
+.container {
+    width: 90%;
+    max-width: 450px;
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    padding: 30px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    box-sizing: border-box;
+}
+
+/* --- Поиск и подсказки --- */
+.search-box { position: relative; margin-bottom: 25px; }
+input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    background: rgba(0,0,0,0.25);
+    color: white;
+    outline: none;
+    font-size: 16px;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+input:focus { border-color: #38bdf8; }
+
+.suggestions {
+    position: absolute; width: 100%; top: 55px;
+    background: #1e293b; border-radius: 12px; z-index: 100;
+    max-height: 250px; overflow-y: auto;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+.sugg-item { 
+    padding: 12px 15px; cursor: pointer; 
+    border-bottom: 1px solid rgba(255,255,255,0.05); 
+    display: flex; align-items: center; 
+}
+.sugg-item:hover { background: #334155; }
+
+/* --- Главная инфо-панель --- */
+.main-info { text-align: center; margin-bottom: 10px; }
+#city-name { margin: 0; font-size: 28px; font-weight: 600; }
+.temp-container { font-size: 72px; font-weight: 800; margin: 5px 0; }
+#condition { margin: 0; font-size: 18px; opacity: 0.9; text-transform: capitalize; }
+
+/* --- Почасовая лента (Горизонтальный скролл) --- */
+.hourly-wrapper { 
+    margin: 25px -30px; 
+    padding: 0 30px; 
+}
+.hourly-scroll-x {
+    display: flex;
+    overflow-x: auto;
+    gap: 12px;
+    padding: 10px 0 20px 0;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
+    scroll-snap-type: x proximity;
+}
+.hourly-scroll-x::-webkit-scrollbar { display: none; } /* Chrome/Safari */
+
+.hourly-card {
+    flex: 0 0 65px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px 5px;
+    text-align: center;
+    scroll-snap-align: start;
+    transition: transform 0.2s, background 0.3s;
+}
+.hourly-card.now { 
+    border-color: #38bdf8; 
+    background: rgba(56, 189, 248, 0.15); 
+}
+.hourly-card img { width: 32px; height: 32px; margin: 4px 0; }
+
+/* --- Сетка статистики --- */
+.stats-grid { 
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px; 
+    margin: 20px 0; 
+}
+.card {
+    background: rgba(255,255,255,0.06);
+    padding: 15px; border-radius: 18px; text-align: center;
+    border: 1px solid var(--border);
+}
+.card i { margin-bottom: 8px; color: #38bdf8; display: block; margin-left: auto; margin-right: auto; }
+.card p { margin: 0; font-size: 12px; opacity: 0.6; }
+.card span { font-weight: bold; font-size: 16px; }
+
+/* --- Прогноз на 3 дня --- */
+.forecast { margin-top: 25px; }
+.forecast h3 { font-size: 16px; margin-bottom: 15px; opacity: 0.8; }
+.forecast-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.forecast-day {
+    background: rgba(255,255,255,0.05);
+    padding: 15px 10px; border-radius: 18px; text-align: center;
+    border: 1px solid var(--border);
+}
+
+/* --- Осадки и Анимации --- */
+.drop, .snow { position: absolute; pointer-events: none; top: -20px; z-index: -1; }
+.drop { background: rgba(255,255,255,0.4); width: 2px; height: 15px; animation: fall linear infinite; }
+.snow { background: white; border-radius: 50%; animation: fall linear infinite; }
+
+@keyframes fall {
+    to { transform: translateY(105vh); }
+}
+
+.hidden { display: none; }
